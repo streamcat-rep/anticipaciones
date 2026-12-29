@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="hoy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La tienda ya sabe planificar</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect y='3' width='16' height='10' fill='%23f4c514'/><circle cx='3' cy='8' r='1.3'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="hero" aria-label="Globo de noticias">
+  <canvas id="globo" role="img" aria-label="Globo terráqueo con ocho noticias localizadas. Se puede elegir cada una en la fila de etiquetas."></canvas>
+  <div class="texto">
+    <h1>La tienda ya sabe planificar</h1>
+    <p class="entrada">El comercio mide cada paso y prevé cada pico para dar salida a lo que ya ha producido. Cambia la pregunta y mira qué haría el mismo aparato.</p>
+    <div class="modo" role="group" aria-label="Para qué sirve el aparato">
+      <button data-m="hoy" aria-pressed="true">Hoy: vender</button>
+      <button data-m="plan" aria-pressed="false">Mañana: cubrir necesidades</button>
+    </div>
+    <article id="ficha" aria-live="polite"></article>
+  </div>
+  <div class="mandos">
+    <p id="leyenda"></p>
+    <button id="tour" aria-pressed="false">Recorrer las noticias</button>
+  </div>
+  <div class="balda" id="balda" role="group" aria-label="Noticias"></div>
+</section>
+
+<section class="tesis">
+  <h2>El capital tiene la mercancía. Le falta venderla.</h2>
+  <div class="cols">
+    <p>Una mercancía producida todavía no rinde nada a quien la fabricó: tiene que venderse. Todo lo que aparece en el globo trabaja en ese último tramo. Las cámaras justifican alquileres más altos, las tarifas exprimen la hora punta y la alarma impide que alguien se lleve el producto sin pasar por caja.</p>
+    <p>Para lograrlo, las empresas han tenido que aprender algo que el mercado no sabe hacer: conocer de antemano cuánto se necesita, dónde y cuándo. Dentro de la tienda ya hay plan. Fuera sigue mandando la compraventa. La revista n+1 y su web Quinterna Lab llaman a esto anticipación: la sociedad futura trabajando ya dentro de la presente.</p>
+  </div>
+  <blockquote>
+    <p lang="it">«Macchine, reti e automazione annunciano la società futura più di mille proclami politici»</p>
+    <footer>Máquinas, redes y automatización anuncian la sociedad futura más que mil proclamas políticas. <a href="https://www.quinternalab.org/articoli/1004-note-di-lavoro-sull-intelligenza-artificiale">Quinterna Lab, «Note di lavoro sull’Intelligenza Artificiale»</a></footer>
+  </blockquote>
+</section>
+
+<section class="sim">
+  <div class="simcab">
+    <h2>La misma previsión de pan, dos respuestas</h2>
+    <div class="modo" role="group" aria-label="Respuesta a la previsión">
+      <button data-m="hoy" aria-pressed="true">Subir el precio</button>
+      <button data-m="plan" aria-pressed="false">Hornear antes</button>
+    </div>
+  </div>
+  <p class="entrada" id="simtxt"></p>
+  <div class="simgrid">
+    <div class="graf"><svg id="graf" viewBox="0 0 760 340" role="img" aria-labelledby="simtxt"></svg><div class="ley" id="ley"></div></div>
+    <div class="ctrl">
+      <label>Pico de la tarde <output id="oP"></output><input type="range" id="P" min="0" max="120" value="80" step="5"></label>
+      <label>Personas disponibles para trabajar <output id="oN"></output><input type="range" id="N" min="16" max="48" value="28"></label>
+      <dl id="res"></dl>
+    </div>
+  </div>
+  <p class="nota">Modelo ilustrativo con cifras inventadas, no datos de Tu Súper. Supone 6 minutos de trabajo por pan, siete tarifas y que cada escalón de precio deja fuera a un 6 % más de gente. Hoy la jornada es de 8 horas; en el plan, el trabajo se reparte entre todas las personas y se empieza a hornear 5 horas antes de abrir.</p>
+</section>
+
+<section class="aparatos">
+  <h2>Cuatro aparatos, otra pregunta</h2>
+  <div class="tabla" role="table" aria-label="Uso actual y uso posible de cada aparato">
+    <div class="fila cab" role="row"><span role="columnheader">Aparato</span><span role="columnheader">Lo que pregunta hoy</span><span role="columnheader">Lo que podría preguntar</span></div>
+    <div class="fila" role="row"><h3 role="rowheader">Cámara que sigue la ropa</h3><p role="cell">¿Por qué escaparates pasa más gente, y cuánto puedo cobrar de alquiler por ellos?</p><p role="cell">¿Qué se busca y no se encuentra? ¿Dónde falta espacio, un banco, una lavandería? Basta con contar: no hace falta seguir a nadie.</p></div>
+    <div class="fila" role="row"><h3 role="rowheader">Etiqueta de precio dinámico</h3><p role="cell">¿Cuánto más pagará quien solo puede venir a las siete de la tarde?</p><p role="cell">¿Cuánto hay que producir y a qué hora? La etiqueta deja de dar un precio y dice cuánto queda y cuándo llega más.</p></div>
+    <div class="fila" role="row"><h3 role="rowheader">IA que lee gestos</h3><p role="cell">¿Esa mano ha metido algo en el bolso?</p><p role="cell">¿Esa espalda lleva demasiadas cajas? Un mal gesto repetido avisa de que toca parar, rotar o dejar la tarea a una máquina.</p></div>
+    <div class="fila" role="row"><h3 role="rowheader">Reconocimiento facial</h3><p role="cell">¿Quién es, y está en la lista?</p><p role="cell">Casi nada. Una necesidad no tiene cara. Sin mercancía que custodiar, en la tienda este aparato pierde su función y se desmonta.</p></div>
+  </div>
+</section>
+
+<section class="limite">
+  <h2>El aparato no se da la vuelta solo</h2>
+  <div class="cols">
+    <p>El sensor que detecta el cansancio también sirve para apretar el ritmo. Mientras la jornada se compre y se venda, medir un cuerpo agotado es medir cuánto más aguanta. Por eso la detección de fatiga solo cambia de sentido si quien trabaja decide qué se mide, qué ocurre después y cuándo se apaga.</p>
+    <p>Tampoco lo resuelve una ley. Nueva Jersey congela etiquetas durante un año e Italia pone un juez delante de la cámara: ordenan el uso, pero dejan intacto su motivo. Lo que aquí se anticipa es una capacidad técnica. Convertirla en otra forma de vivir es un problema de fuerza social, no de software.</p>
+  </div>
+  <blockquote>
+    <p lang="it">«La superiorità del comunismo non consiste nell’avere macchine migliori o più efficienti»</p>
+    <footer>La superioridad del comunismo no consiste en tener máquinas mejores o más eficientes, sino, sigue el texto, en usarlas con otro criterio: el máximo resultado social con el mínimo gasto de energía. <a href="https://www.quinternalab.org/articoli/1004-note-di-lavoro-sull-intelligenza-artificiale">Mismo artículo</a></footer>
+  </blockquote>
+</section>
+
+<section class="fuentes">
+  <h2>Fuentes y dudas</h2>
+  <p class="entrada">Los hechos de «Hoy» salen de prensa consultada el 29 de diciembre de 2026. Todo lo que aparece en «Mañana» es interpretación, no noticia; Quinterna Lab no ha escrito sobre estos casos en los textos consultados.</p>
+  <ul id="fuentes"></ul>
+</section>
+</main>
+<script src="geo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
